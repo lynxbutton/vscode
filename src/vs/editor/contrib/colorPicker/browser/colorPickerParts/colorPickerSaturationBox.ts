@@ -62,6 +62,7 @@ export class SaturationBox extends Disposable {
 
 		if (e.target !== this.selection) {
 			this.onDidChangePosition(e.offsetX, e.offsetY);
+			console.log(e.offsetX, e.offsetY);
 		}
 
 		this.monitor.startMonitoring(e.target, e.pointerId, e.buttons, event => this.onDidChangePosition(event.pageX - origin.left, event.pageY - origin.top), () => null);
@@ -74,6 +75,32 @@ export class SaturationBox extends Disposable {
 				this.monitor = null;
 			}
 		}, true);
+	}
+
+	private keysDown = new Set<string>();
+
+	public onKeyDown(e: KeyboardEvent): void {
+		this.keysDown.add(e.key);
+
+		const left = parseInt(this.selection.style.left, 10);
+		const top = parseInt(this.selection.style.top, 10);
+
+		let newLeft = left;
+		let newTop = top;
+
+		if (this.keysDown.has('ArrowUp')) { newTop -= 1; }
+		if (this.keysDown.has('ArrowDown')) { newTop += 1; }
+		if (this.keysDown.has('ArrowLeft')) { newLeft -= 1; }
+		if (this.keysDown.has('ArrowRight')) { newLeft += 1; }
+
+		if (newLeft !== left || newTop !== top) {
+			this.onDidChangePosition(newLeft, newTop);
+		}
+	}
+
+	public onKeyUp(e: KeyboardEvent): void {
+		this.keysDown.delete(e.key);
+		this._onColorFlushed.fire();
 	}
 
 	private onDidChangePosition(left: number, top: number): void {

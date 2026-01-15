@@ -18,6 +18,7 @@ import { ContentHoverController } from './contentHoverController.js';
 import { HoverVerbosityAction } from '../../../common/languages.js';
 import * as nls from '../../../../nls.js';
 import './hover.css';
+import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
 
 enum HoverFocusBehavior {
 	NoAutoFocus = 'noAutoFocus',
@@ -179,7 +180,7 @@ export class ScrollUpHoverAction extends EditorAction {
 					'Action that allows to scroll up in the hover widget with the up arrow when the hover widget is focused.'
 				]
 			}, "Scroll Up Hover"),
-			precondition: EditorContextKeys.hoverFocused,
+			precondition: ContextKeyExpr.and(EditorContextKeys.hoverFocused, ContextKeyExpr.not('colorPickerFocused')),
 			kbOpts: {
 				kbExpr: EditorContextKeys.hoverFocused,
 				primary: KeyCode.UpArrow,
@@ -211,7 +212,7 @@ export class ScrollDownHoverAction extends EditorAction {
 					'Action that allows to scroll down in the hover widget with the up arrow when the hover widget is focused.'
 				]
 			}, "Scroll Down Hover"),
-			precondition: EditorContextKeys.hoverFocused,
+			precondition: ContextKeyExpr.and(EditorContextKeys.hoverFocused, ContextKeyExpr.not('colorPickerFocused')),
 			kbOpts: {
 				kbExpr: EditorContextKeys.hoverFocused,
 				primary: KeyCode.DownArrow,
@@ -243,7 +244,7 @@ export class ScrollLeftHoverAction extends EditorAction {
 					'Action that allows to scroll left in the hover widget with the left arrow when the hover widget is focused.'
 				]
 			}, "Scroll Left Hover"),
-			precondition: EditorContextKeys.hoverFocused,
+			precondition: ContextKeyExpr.and(EditorContextKeys.hoverFocused, ContextKeyExpr.not('colorPickerFocused')),
 			kbOpts: {
 				kbExpr: EditorContextKeys.hoverFocused,
 				primary: KeyCode.LeftArrow,
@@ -275,7 +276,7 @@ export class ScrollRightHoverAction extends EditorAction {
 					'Action that allows to scroll right in the hover widget with the right arrow when the hover widget is focused.'
 				]
 			}, "Scroll Right Hover"),
-			precondition: EditorContextKeys.hoverFocused,
+			precondition: ContextKeyExpr.and(EditorContextKeys.hoverFocused, ContextKeyExpr.not('colorPickerFocused')),
 			kbOpts: {
 				kbExpr: EditorContextKeys.hoverFocused,
 				primary: KeyCode.RightArrow,
